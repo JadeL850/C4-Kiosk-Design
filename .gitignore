@@ -1,1 +1,4 @@
 .DS_Store
+
+# Trade Gothic is a commercial font: kept on the kiosk machine only, not published
+fonts/trade-gothic-*.otf

@@ -1,22 +1,22 @@
 /* fonts are bundled locally so the kiosk works offline */
-@font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: block; }
-@font-face { font-family: "Barlow Condensed"; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: block; }
-@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-300-normal.woff2) format("woff2"); font-weight: 300; font-display: block; }
-@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: block; }
-@font-face { font-family: "Hanken Grotesk"; src: url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Trade Gothic"; src: url(fonts/trade-gothic-light.otf) format("opentype"); font-weight: 300; font-display: block; }
+@font-face { font-family: "Trade Gothic"; src: url(fonts/trade-gothic-regular.otf) format("opentype"); font-weight: 400 500; font-display: block; }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono-bold.ttf) format("truetype"); font-weight: 700; font-display: block; }
 
 :root {
+  --font-body: "Trade Gothic", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --ground: #0a0b0c;
   --paper: #f2efe8;
   --mist: #e3e6e9;
   --grey: #8e9297;
   --ink: #08080a;
-  --silver: linear-gradient(90deg, #eceef0 0%, #c3c7cc 38%, #e0e3e6 62%, #a8adb4 100%);
+  --panel: #141618;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: var(--ground); overflow: hidden; }
-body { font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--paper); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body); color: var(--paper); -webkit-font-smoothing: antialiased; }
 
 /* horizontal scroller */
 .viewport {
@@ -41,14 +41,14 @@ body { font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--paper)
 
 /* type */
 .hl {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--font-head);
   font-weight: 700;
   color: var(--paper);
   white-space: nowrap;
   letter-spacing: 0;
 }
 .body { font-size: 18px; line-height: 1.45; letter-spacing: -0.005em; color: var(--mist); }
-.lede { font-size: 28px; font-weight: 300; letter-spacing: -0.005em; color: var(--grey); white-space: nowrap; }
+.lede { font-family: var(--font-head); font-size: 28px; font-weight: 700; letter-spacing: -0.005em; color: var(--grey); white-space: nowrap; }
 .cue {
   font-size: 14px; font-weight: 500;
   letter-spacing: 0.06em; text-transform: uppercase;
@@ -56,13 +56,13 @@ body { font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--paper)
 }
 
 /* intro */
-.intro { left: 0; top: 0; width: 502px; height: 1080px; background: var(--silver); }
+.intro { left: 0; top: 0; width: 502px; height: 1080px; background: var(--panel); }
 .intro > * { position: absolute; }
-.intro-copy { left: 53px; top: 200px; width: 397px; font-size: 20px; color: #0b0c0d; }
+.intro-copy { left: 53px; top: 200px; width: 397px; font-size: 20px; color: var(--mist); }
 .intro-copy p + p { margin-top: 1.4em; }
 .smudges i {
   position: absolute; width: 84px; height: 108px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(20,22,26,.9), rgba(20,22,26,.35) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(227,230,233,.9), rgba(227,230,233,.35) 60%, transparent);
   -webkit-mask: repeating-radial-gradient(circle at 50% 60%, #000 0 2px, transparent 2px 5px);
           mask: repeating-radial-gradient(circle at 50% 60%, #000 0 2px, transparent 2px 5px);
 }
@@ -82,10 +82,16 @@ body { font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--paper)
 /* measured / categorized / judged cards */
 .card { top: 0; width: 502px; height: 1080px; overflow: hidden; }
 .card .img { inset: 0; }
-.card .card-art { margin: 0; filter: none; }  /* finished artwork: keep it exactly as exported */
+.card { background: var(--ground); }
+/* exported Figma art: keep the photo, fade out the lower half where its old text was baked in */
+.card .card-art {
+  margin: 0; filter: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 51.5%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 51.5%);
+}
 .scrim-card { inset: 0; background: linear-gradient(180deg, rgba(8,8,10,.15) 0%, rgba(8,8,10,.35) 40%, rgba(8,8,10,.88) 62%, rgba(8,8,10,.95) 100%); }
 .card-copy { left: 53px; top: 572px; width: 338px; }
-.card-hl { left: 53px; top: 785px; font-size: 60px; line-height: 55px; }
+.card-hl { left: 53px; top: 785px; font-size: 54px; line-height: 55px; }
 .card-cue { left: 53px; top: 1002px; color: var(--mist); }
 
 /* fading fingerprint layer — above everything, so prints also land on the info panel */
@@ -100,7 +106,7 @@ figure.tap::after {
   position: absolute; right: 14px; bottom: 14px;
   width: 44px; height: 44px; border-radius: 50%;
   display: grid; place-items: center;
-  font: 300 30px/1 "Hanken Grotesk", sans-serif; color: var(--paper);
+  font: 300 30px/1 var(--font-body); color: var(--paper);
   background: rgba(8,8,10,.55); border: 1px solid rgba(242,239,232,.55);
 }
 
@@ -127,7 +133,7 @@ figure.tap::after {
   position: absolute; top: 2.6vh; right: 3vh;
   min-height: 48px; padding: 0 1.4vh;
   background: none; border: 1px solid rgba(242,239,232,.3); border-radius: 999px;
-  font: 500 max(13px, 1.4vh)/1 "Hanken Grotesk", sans-serif;
+  font: 500 max(13px, 1.4vh)/1 var(--font-body);
   letter-spacing: .08em; text-transform: uppercase;
   color: var(--mist); cursor: pointer;
 }
@@ -138,7 +144,7 @@ figure.tap::after {
 }
 .info-title {
   margin-top: 1.4vh;
-  font: 700 7vh/.92 "Barlow Condensed", "Arial Narrow", sans-serif;
+  font: 700 6vh/1 var(--font-head);
   text-transform: uppercase; color: var(--paper);
 }
 .info-lede {
