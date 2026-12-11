@@ -11,7 +11,7 @@
   --mist: #e3e6e9;
   --grey: #8e9297;
   --ink: #08080a;
-  --panel: #141618;
+  --panel: #8e9297;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,11 +58,11 @@ body { font-family: var(--font-body); color: var(--paper); -webkit-font-smoothin
 /* intro */
 .intro { left: 0; top: 0; width: 502px; height: 1080px; background: var(--panel); }
 .intro > * { position: absolute; }
-.intro-copy { left: 53px; top: 200px; width: 397px; font-size: 20px; color: var(--mist); }
+.intro-copy { left: 53px; top: 200px; width: 397px; font-size: 20px; color: #0b0c0d; }
 .intro-copy p + p { margin-top: 1.4em; }
 .smudges i {
   position: absolute; width: 84px; height: 108px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(227,230,233,.9), rgba(227,230,233,.35) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(20,22,26,.9), rgba(20,22,26,.35) 60%, transparent);
   -webkit-mask: repeating-radial-gradient(circle at 50% 60%, #000 0 2px, transparent 2px 5px);
           mask: repeating-radial-gradient(circle at 50% 60%, #000 0 2px, transparent 2px 5px);
 }
